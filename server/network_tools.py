@@ -8,7 +8,6 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Optional
 
-import asyncssh
 from .connection_manager import get_manager
 
 logger = logging.getLogger("ssh_mcp.network")

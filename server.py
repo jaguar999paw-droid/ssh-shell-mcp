@@ -10,10 +10,6 @@ import os
 import sys
 import time
 
-# Resolve config paths relative to this file
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-os.chdir(BASE_DIR)
-
 from mcp.server.fastmcp import FastMCP
 from server.connection_manager import get_manager
 from server.session_manager import get_session_manager
@@ -30,6 +26,10 @@ from server.orchestrator import (ssh_parallel_exec, ssh_rolling_exec, ssh_exec_o
                                   ssh_broadcast, run_playbook, run_playbook_on_group)
 from server.audit import audit_log, get_history, get_audit_stats
 from server.security import get_policy
+
+# Resolve config paths relative to this file
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+os.chdir(BASE_DIR)
 
 _log_handlers = [logging.StreamHandler(sys.stderr)]
 try:

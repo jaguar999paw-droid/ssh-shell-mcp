@@ -5,10 +5,7 @@ Runs web_server.py and provides SSE endpoint for direct MCP integration
 import asyncio
 import json
 import logging
-import subprocess
 import sys
-import os
-import time
 from pathlib import Path
 
 import httpx

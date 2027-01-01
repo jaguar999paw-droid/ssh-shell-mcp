@@ -6,7 +6,6 @@ import time
 import logging
 from typing import AsyncGenerator
 
-import asyncssh
 from .connection_manager import get_manager
 from .audit import audit_log
 

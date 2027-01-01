@@ -1,11 +1,8 @@
 """
 File Operations — SFTP-based file management on remote hosts.
 """
-import asyncio
-import os
 import logging
 from pathlib import Path
-from typing import Optional
 
 from .connection_manager import get_manager
 

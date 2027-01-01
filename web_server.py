@@ -14,16 +14,14 @@ API Example:
     }
 """
 import asyncio
-import json
 import logging
 import os
 import sys
 import argparse
-from pathlib import Path
 from typing import Any, Dict
 
 # FastAPI HTTP framework
-from fastapi import FastAPI, HTTPException, Request, WebSocket
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import uvicorn
@@ -32,7 +30,6 @@ import uvicorn
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE_DIR)
 
-from mcp.server.fastmcp import FastMCP
 from server.shell_engine import (
     ssh_exec, ssh_exec_batch, ssh_exec_script, ssh_exec_with_env
 )

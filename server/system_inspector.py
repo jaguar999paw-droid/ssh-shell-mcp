@@ -1,7 +1,6 @@
 """
 System Inspector — infrastructure visibility: disk, memory, network, services, logs.
 """
-import asyncio
 import logging
 from .shell_engine import ssh_exec
 

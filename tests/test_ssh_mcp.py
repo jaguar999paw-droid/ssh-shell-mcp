@@ -16,6 +16,7 @@ The tests use a real SSH connection; they do NOT mock asyncssh.
 import asyncio
 import json
 import os
+import socket
 import tempfile
 import pytest
 import pytest_asyncio
@@ -29,6 +30,21 @@ TEST_HOST      = os.environ.get("TEST_HOST", "127.0.0.1")
 TEST_PORT      = int(os.environ.get("TEST_PORT", "22"))
 TEST_USER      = os.environ.get("TEST_USER", os.environ.get("USER", "root"))
 TEST_KEY       = os.environ.get("TEST_KEY_PATH", os.path.expanduser("~/.ssh/id_ed25519"))
+
+# These are integration tests: they need a live SSH server. Skip the module
+# (instead of failing CI) when no SSH endpoint is reachable from this machine.
+def _ssh_host_reachable() -> bool:
+    try:
+        with socket.create_connection((TEST_HOST, TEST_PORT), timeout=2):
+            return True
+    except OSError:
+        return False
+
+pytestmark = pytest.mark.skipif(
+    not _ssh_host_reachable(),
+    reason=f"integration tests need a live SSH server at {TEST_HOST}:{TEST_PORT} "
+           "(set TEST_HOST, TEST_PORT, TEST_USER, TEST_KEY_PATH)",
+)
 
 # ── Bootstrap: register the test host ─────────────────────────────────────
 from server.connection_manager import get_manager
