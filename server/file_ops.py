@@ -4,6 +4,8 @@ File Operations — SFTP-based file management on remote hosts.
 import logging
 from pathlib import Path
 
+import asyncssh
+
 from .connection_manager import get_manager
 
 logger = logging.getLogger("ssh_mcp.files")
@@ -61,7 +63,6 @@ async def ssh_list_directory(host_name: str, remote_path: str = ".") -> list[dic
     except Exception as e:
         return [{"error": str(e)}]
 
-import asyncssh  # noqa: F811
 
 async def ssh_read_file(host_name: str, remote_path: str, max_bytes: int = 524288) -> str:
     """Read a remote file's contents (up to max_bytes)."""
