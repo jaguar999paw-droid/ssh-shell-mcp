@@ -40,10 +40,13 @@ def _ssh_host_reachable() -> bool:
     except OSError:
         return False
 
+def _integration_enabled() -> bool:
+    return os.environ.get("RUN_SSH_INTEGRATION", "").lower() in {"1", "true", "yes"}
+
 pytestmark = pytest.mark.skipif(
-    not _ssh_host_reachable(),
-    reason=f"integration tests need a live SSH server at {TEST_HOST}:{TEST_PORT} "
-           "(set TEST_HOST, TEST_PORT, TEST_USER, TEST_KEY_PATH)",
+    not (_integration_enabled() and _ssh_host_reachable()),
+    reason="integration tests need RUN_SSH_INTEGRATION=1 and a reachable SSH server "
+           "(TEST_HOST, TEST_PORT, TEST_USER, TEST_KEY_PATH). Offline unit tests live in tests/test_security.py.",
 )
 
 # ── Bootstrap: register the test host ─────────────────────────────────────
